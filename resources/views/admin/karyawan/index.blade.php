@@ -23,6 +23,7 @@
                             <th>Peran</th>
                             <th>Jabatan</th>
                             <th>Tanggal Masuk</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -34,9 +35,10 @@
                                 <td>{{ ucfirst($item->role) }}</td>
                                 <td>{{ $item->jabatan }}</td>
                                 <td>{{ $item->tanggal_masuk }}</td>
+                                <td><a href="{{ route('admin.karyawan.edit', $item) }}" class="underline">Ubah</a></td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="py-4">Data tidak ditemukan.</td></tr>
+                            <tr><td colspan="7" class="py-4">Data tidak ditemukan.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
