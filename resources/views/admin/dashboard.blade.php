@@ -8,6 +8,7 @@
                 Selamat datang, {{ auth()->user()->name }}.
                 <a href="{{ route('admin.karyawan.index') }}" class="block mt-4 underline">Kelola Karyawan</a>
                 <a href="{{ route('admin.jenis-cuti.index') }}" class="block mt-2 underline">Kelola Jenis Cuti</a>
+                <a href="{{ route('admin.cuti.index') }}" class="block mt-2 underline">Persetujuan Cuti</a>
             </div>
         </div>
     </div>
