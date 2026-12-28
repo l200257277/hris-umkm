@@ -43,6 +43,10 @@ class LeaveTypeController extends Controller
 
     public function destroy(LeaveType $leaveType): RedirectResponse
     {
+        if ($leaveType->leaveRequests()->exists()) {
+            return back()->with('gagal', 'Jenis cuti sudah dipakai, tidak bisa dihapus.');
+        }
+
         $leaveType->delete();
 
         return redirect()->route('admin.jenis-cuti.index')->with('sukses', 'Jenis cuti berhasil dihapus.');

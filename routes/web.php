@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LeaveRequestController;
 use App\Http\Controllers\LeaveTypeController;
 use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\ProfileController;
@@ -26,11 +27,17 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/jenis-cuti', [LeaveTypeController::class, 'store'])->name('jenis-cuti.store');
     Route::get('/jenis-cuti/{leaveType}/edit', [LeaveTypeController::class, 'edit'])->name('jenis-cuti.edit');
     Route::put('/jenis-cuti/{leaveType}', [LeaveTypeController::class, 'update'])->name('jenis-cuti.update');
-    Route::delete('/jenis-cuti/{leaveType}', [LeaveTypeController::class, 'destroy'])->name('jenis-cuti.destroy');    
+    Route::delete('/jenis-cuti/{leaveType}', [LeaveTypeController::class, 'destroy'])->name('jenis-cuti.destroy');
 });
 
 Route::middleware(['auth', 'role:karyawan'])->prefix('karyawan')->name('karyawan.')->group(function () {
     Route::view('/dashboard', 'karyawan.dashboard')->name('dashboard');
+    Route::get('/cuti', [LeaveRequestController::class, 'index'])->name('cuti.index');
+    Route::get('/cuti/create', [LeaveRequestController::class, 'create'])->name('cuti.create');
+    Route::post('/cuti', [LeaveRequestController::class, 'store'])->name('cuti.store');
+    Route::get('/cuti/{leaveRequest}/edit', [LeaveRequestController::class, 'edit'])->name('cuti.edit');
+    Route::put('/cuti/{leaveRequest}', [LeaveRequestController::class, 'update'])->name('cuti.update');
+    Route::delete('/cuti/{leaveRequest}', [LeaveRequestController::class, 'destroy'])->name('cuti.destroy');
 });
 
 Route::middleware('auth')->group(function () {
