@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Validation\ValidationException;
 use App\Models\LeaveRequest;
 use App\Models\LeaveType;
 use Illuminate\Http\RedirectResponse;
@@ -52,7 +53,7 @@ class LeaveRequestController extends Controller
     public function update(Request $request, LeaveRequest $leaveRequest): RedirectResponse
     {
         $this->pastikanBolehUbah($request, $leaveRequest);
-        $leaveRequest->update($this->validasi($request));
+        $leaveRequest->update($this->validasi($request, $leaveRequest));
 
         return redirect()->route('karyawan.cuti.index')->with('sukses', 'Pengajuan diubah.');
     }
@@ -72,7 +73,7 @@ class LeaveRequestController extends Controller
         abort_unless($leaveRequest->status === 'Menunggu', 403);
     }
 
-    private function validasi(Request $request): array
+    private function validasi(Request $request, ?LeaveRequest $leaveRequest = null): array
     {
         $data = $request->validate([
             'leave_type_id' => ['required', 'exists:leave_types,id'],
@@ -84,6 +85,30 @@ class LeaveRequestController extends Controller
         $data['jumlah_hari'] = (int) Carbon::parse($data['tanggal_mulai'])
             ->diffInDays(Carbon::parse($data['tanggal_selesai'])) + 1;
 
+        // tanggal bentrok dengan pengajuan lain yang Menunggu atau Disetujui
+        $bentrok = $request->user()->leaveRequests()
+            ->whereIn('status', ['Menunggu', 'Disetujui'])
+            ->when($leaveRequest, fn ($q) => $q->where('id', '!=', $leaveRequest->id))
+            ->whereDate('tanggal_mulai', '<=', $data['tanggal_selesai'])
+            ->whereDate('tanggal_selesai', '>=', $data['tanggal_mulai'])
+            ->exists();
+
+        if ($bentrok) {
+            throw ValidationException::withMessages([
+                'tanggal_mulai' => 'Tanggal bentrok dengan pengajuan lain.',
+            ]);
+        }
+
+        // jumlah hari tidak boleh melebihi sisa cuti
+        $jenis = LeaveType::findOrFail($data['leave_type_id']);
+        $sisa = $request->user()->sisaCuti($jenis, Carbon::parse($data['tanggal_mulai'])->year);
+
+        if ($data['jumlah_hari'] > $sisa) {
+            throw ValidationException::withMessages([
+                'tanggal_selesai' => "Melebihi sisa cuti (sisa {$sisa} hari).",
+            ]);
+        }
+        
         return $data;
     }
 }
