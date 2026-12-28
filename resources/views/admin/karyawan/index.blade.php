@@ -8,6 +8,11 @@
                 @if (session('sukses'))
                     <p class="mb-4 text-green-600">{{ session('sukses') }}</p>
                 @endif
+
+                @if (session('gagal'))
+                    <p class="mb-4 text-red-600">{{ session('gagal') }}</p>
+                @endif
+
                 <a href="{{ route('admin.karyawan.create') }}" class="inline-block mb-4 underline">+ Tambah Karyawan</a>
                 <form method="GET" class="mb-4 flex gap-2">
                     <input type="text" name="cari" value="{{ $cari }}" placeholder="Cari nama atau email" class="border-gray-300 rounded-md">
@@ -35,7 +40,15 @@
                                 <td>{{ ucfirst($item->role) }}</td>
                                 <td>{{ $item->jabatan }}</td>
                                 <td>{{ $item->tanggal_masuk }}</td>
-                                <td><a href="{{ route('admin.karyawan.edit', $item) }}" class="underline">Ubah</a></td>
+                                <td class="flex gap-3 py-2">
+                                    <a href="{{ route('admin.karyawan.edit', $item) }}" class="underline">Ubah</a>
+                                    <form method="POST" action="{{ route('admin.karyawan.destroy', $item) }}"
+                                        onsubmit="return confirm('Hapus karyawan ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="underline text-red-600">Hapus</button>
+                                    </form>
+                                </td>
                             </tr>
                         @empty
                             <tr><td colspan="7" class="py-4">Data tidak ditemukan.</td></tr>

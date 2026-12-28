@@ -80,4 +80,17 @@ class KaryawanController extends Controller
         return redirect()->route('admin.karyawan.index')
             ->with('sukses', 'Data karyawan berhasil diubah.');
     }    
+    
+    public function destroy(Request $request, User $karyawan): RedirectResponse
+    {
+        // admin tidak boleh menghapus akunnya sendiri
+        if ($karyawan->is($request->user())) {
+            return back()->with('gagal', 'Anda tidak bisa menghapus akun sendiri.');
+        }
+
+        $karyawan->delete();
+
+        return redirect()->route('admin.karyawan.index')
+            ->with('sukses', 'Karyawan berhasil dihapus.');
+    }   
 }
