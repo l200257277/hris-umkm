@@ -1,3 +1,9 @@
+@php
+    $menu = Auth::user()->role === 'admin'
+        ? ['admin.karyawan' => 'Karyawan', 'admin.jenis-cuti' => 'Jenis Cuti', 'admin.cuti' => 'Persetujuan Cuti']
+        : ['karyawan.cuti' => 'Pengajuan Cuti'];
+@endphp
+
 <nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -15,6 +21,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @foreach ($menu as $route => $label)
+                        <x-nav-link :href="route($route.'.index')" :active="request()->routeIs($route.'.*')">
+                            {{ $label }}
+                        </x-nav-link>
+                    @endforeach
                 </div>
             </div>
 
@@ -70,6 +81,11 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @foreach ($menu as $route => $label)
+                <x-responsive-nav-link :href="route($route.'.index')" :active="request()->routeIs($route.'.*')">
+                    {{ $label }}
+                </x-responsive-nav-link>
+            @endforeach
         </div>
 
         <!-- Responsive Settings Options -->
