@@ -1,4 +1,4 @@
-# Modul Auth, Role, dan Karyawan
+# Modul Auth dan Role
 
 ## Penanggung Jawab
 
@@ -11,14 +11,13 @@ feature/auth-role
 ## Tujuan
 
 Pengguna bisa login, lalu diarahkan ke halaman sesuai perannya.
-Admin bisa mengelola data karyawan.
 
 ## Peran (Role)
 
-| Role     | Hak akses                             |
-| -------- | ------------------------------------- |
-| admin    | Dashboard admin, kelola data karyawan |
-| karyawan | Dashboard karyawan                    |
+| Role     | Hak akses                     |
+| -------- | ----------------------------- |
+| admin    | Halaman berawalan `/admin`    |
+| karyawan | Halaman berawalan `/karyawan` |
 
 ## Entitas
 
@@ -30,23 +29,15 @@ Tabel `users` (bawaan Laravel), ditambah kolom:
 
 Relasi: satu user bisa punya banyak pengajuan cuti (leave_requests).
 
-## Rencana CRUD Karyawan (khusus admin)
-
-- Create: menambah karyawan baru
-- Read: daftar karyawan, dengan pencarian dan pagination
-- Update: mengubah data karyawan
-- Delete: menghapus karyawan
-
-## Rencana Teknis
+## Teknis
 
 - Autentikasi: Laravel Breeze (Blade)
-- Otorisasi: middleware `role`
-- Registrasi umum dimatikan; akun dibuat oleh admin
+- Otorisasi: middleware `role` (`RoleMiddleware`)
+- Registrasi umum dimatikan; akun dibuat oleh admin lewat [modul karyawan](modul-karyawan.md)
 - Seeder: akun contoh admin dan karyawan
 
-## Kriteria Selesai
+## Cara Uji
 
-- [ ] Login dan logout berjalan
-- [ ] Admin dan karyawan masuk ke dashboard yang berbeda
-- [ ] Karyawan tidak bisa membuka halaman admin
-- [ ] CRUD karyawan berjalan dengan validasi input
+- Login dan logout berjalan
+- Admin dan karyawan masuk ke dashboard yang berbeda
+- Karyawan tidak bisa membuka halaman admin

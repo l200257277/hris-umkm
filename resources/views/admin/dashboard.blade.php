@@ -4,11 +4,14 @@
     </x-slot>
     <div class="py-12">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="bg-white shadow-sm rounded-lg p-6">
-                Selamat datang, {{ auth()->user()->name }}.
-                <a href="{{ route('admin.karyawan.index') }}" class="block mt-4 underline">Kelola Karyawan</a>
-                <a href="{{ route('admin.jenis-cuti.index') }}" class="block mt-2 underline">Kelola Jenis Cuti</a>
-                <a href="{{ route('admin.cuti.index') }}" class="block mt-2 underline">Persetujuan Cuti</a>
+            <p class="mb-4">Selamat datang, {{ auth()->user()->name }}.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                @foreach ($ringkasan as $judul => $jumlah)
+                    <div class="bg-white shadow-sm rounded-lg p-6">
+                        <p class="text-gray-500">{{ $judul }}</p>
+                        <p class="text-3xl font-semibold">{{ $jumlah }}</p>
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>
