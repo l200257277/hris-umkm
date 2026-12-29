@@ -12,7 +12,7 @@ class DashboardController extends Controller
     public function admin(): View
     {
         $ringkasan = [
-            'Jumlah Karyawan' => User::where('role', 'karyawan')->count(),
+            'Jumlah Karyawan' => User::count(),
             'Menunggu Persetujuan' => LeaveRequest::where('status', 'Menunggu')->count(),
             'Disetujui' => LeaveRequest::where('status', 'Disetujui')->count(),
         ];
