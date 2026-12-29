@@ -9,6 +9,23 @@
         @endforeach
     </select>
     <x-input-error :messages="$errors->get('leave_type_id')" class="mt-1" />
+    <p id="info-kuota" class="mt-1 text-sm text-gray-500"></p>
+    <script>
+        fetch('{{ url('/api/jenis-cuti') }}')
+            .then(response => response.json())
+            .then(data => {
+                const pilihan = document.getElementById('leave_type_id');
+                const info = document.getElementById('info-kuota');
+
+                function tampilkanKuota() {
+                    const jenis = data.find(item => item.id == pilihan.value);
+                    info.textContent = jenis ? 'Kuota: ' + jenis.kuota_hari + ' hari per tahun' : '';
+                }
+
+                pilihan.addEventListener('change', tampilkanKuota);
+                tampilkanKuota();
+            });
+    </script>
 </div>
 @foreach (['tanggal_mulai' => 'Tanggal Mulai', 'tanggal_selesai' => 'Tanggal Selesai'] as $field => $label)
     <div>
