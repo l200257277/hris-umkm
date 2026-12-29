@@ -7,6 +7,7 @@
             <div class="bg-white shadow-sm rounded-lg p-6">
                 Selamat datang, {{ auth()->user()->name }}.
                 <a href="{{ route('admin.karyawan.index') }}" class="block mt-4 underline">Kelola Karyawan</a>
+                <a href="{{ route('admin.jenis-cuti.index') }}" class="block mt-2 underline">Kelola Jenis Cuti</a>
             </div>
         </div>
     </div>
