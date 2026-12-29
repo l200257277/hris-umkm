@@ -8,6 +8,12 @@
                 @if (session('sukses'))
                     <p class="mb-4 text-green-600">{{ session('sukses') }}</p>
                 @endif
+                <p class="mb-4">
+                    Sisa cuti {{ now()->year }}:
+                    @foreach ($jenisCuti as $jenis)
+                        <span class="mr-4">{{ $jenis->nama }}: <strong>{{ auth()->user()->sisaCuti($jenis, now()->year) }}</strong> hari</span>
+                    @endforeach
+                </p>
                 <a href="{{ route('karyawan.cuti.create') }}" class="inline-block mb-4 underline">+ Ajukan Cuti</a>
 
                 <form method="GET" class="mb-4 flex gap-2">

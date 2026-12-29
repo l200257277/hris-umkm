@@ -22,7 +22,9 @@ class LeaveRequestController extends Controller
             ->paginate(5)
             ->withQueryString();
 
-        return view('karyawan.cuti.index', compact('pengajuan', 'status'));
+        $jenisCuti = LeaveType::orderBy('id')->get();
+
+        return view('karyawan.cuti.index', compact('pengajuan', 'status', 'jenisCuti'));
     }
 
     public function create(): View

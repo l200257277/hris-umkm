@@ -33,4 +33,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(LeaveRequest::class);
     }
+    public function sisaCuti(LeaveType $jenis, int $tahun): int
+    {
+        $terpakai = $this->leaveRequests()
+            ->where('leave_type_id', $jenis->id)
+            ->where('status', 'Disetujui')
+            ->whereYear('tanggal_mulai', $tahun)
+            ->sum('jumlah_hari');
+
+        return $jenis->kuota_hari - (int) $terpakai;
+    }
 }

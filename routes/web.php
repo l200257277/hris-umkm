@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\LeaveRequestController;
 use App\Http\Controllers\LeaveTypeController;
 use App\Http\Controllers\KaryawanController;
@@ -28,6 +29,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/jenis-cuti/{leaveType}/edit', [LeaveTypeController::class, 'edit'])->name('jenis-cuti.edit');
     Route::put('/jenis-cuti/{leaveType}', [LeaveTypeController::class, 'update'])->name('jenis-cuti.update');
     Route::delete('/jenis-cuti/{leaveType}', [LeaveTypeController::class, 'destroy'])->name('jenis-cuti.destroy');
+    Route::get('/cuti', [ApprovalController::class, 'index'])->name('cuti.index');
+    Route::patch('/cuti/{leaveRequest}/setujui', [ApprovalController::class, 'setujui'])->name('cuti.setujui');
+    Route::patch('/cuti/{leaveRequest}/tolak', [ApprovalController::class, 'tolak'])->name('cuti.tolak');
 });
 
 Route::middleware(['auth', 'role:karyawan'])->prefix('karyawan')->name('karyawan.')->group(function () {
