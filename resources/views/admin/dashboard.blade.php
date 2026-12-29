@@ -6,6 +6,7 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="bg-white shadow-sm rounded-lg p-6">
                 Selamat datang, {{ auth()->user()->name }}.
+                <a href="{{ route('admin.karyawan.index') }}" class="block mt-4 underline">Kelola Karyawan</a>
             </div>
         </div>
     </div>
